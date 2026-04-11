@@ -1,5 +1,5 @@
 import { Command } from 'commander';
-import { crawl } from './crawler';
+import { crawl } from './crawler.js';
 import { z } from 'zod';
 
 const program = new Command();
@@ -27,7 +27,7 @@ program
       
     } catch (error) {
       if (error instanceof z.ZodError) {
-        console.error(`Validation Error: ${error.errors[0].message}`);
+        console.error(`Validation Error: ${error.issues[0].message}`);
       } else if (error instanceof Error) {
         console.error(`Error: ${error.message}`);
       } else {
