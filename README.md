@@ -6,7 +6,7 @@ A simple and efficient web crawler built with TypeScript, Node.js, and Cheerio.
 
 - **URL Validation**: Uses Zod to ensure the provided URL is valid.
 - **Robots.txt Compliance**: Checks `robots.txt` before crawling to respect site rules.
-- **User-Agent**: Identifies itself as `Crawler-TS/1.0.0`.
+- **User-Agent**: Identifies itself with a modern Chrome-like User-Agent to avoid access blocks.
 - **Title Extraction**: Extracts the `<title>` of the target page.
 - **Link Discovery**: Collects all unique hyperlinks found on the page and converts them to absolute URLs.
 - **CLI Interface**: Easy-to-use command-line interface powered by Commander.
