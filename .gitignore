@@ -17,3 +17,10 @@ Thumbs.db
 # TS incremental builds / caches
 .tsbuildinfo
 .cache/
+
+# Compiled files
+*.js
+*.js.map
+*.d.ts
+*.d.ts.map
+!jest.config.cjs
