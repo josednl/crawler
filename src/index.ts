@@ -1,7 +1,10 @@
 import { Command } from 'commander';
 import { crawl } from './crawler';
+import { z } from 'zod';
 
 const program = new Command();
+
+const urlSchema = z.string().url({ message: 'Invalid URL provided' });
 
 program
   .name('crawler')
@@ -12,8 +15,9 @@ program
   .argument('<url>', 'URL to crawl')
   .action(async (url) => {
     try {
-      console.log(`Crawling: ${url}...`);
-      const result = await crawl(url);
+      const validatedUrl = urlSchema.parse(url);
+      console.log(`Crawling: ${validatedUrl}...`);
+      const result = await crawl(validatedUrl);
       
       console.log('\n--- CRAWL RESULT ---');
       console.log(`URL: ${result.url}`);
@@ -22,7 +26,9 @@ program
       result.links.forEach(link => console.log(` - ${link}`));
       
     } catch (error) {
-      if (error instanceof Error) {
+      if (error instanceof z.ZodError) {
+        console.error(`Validation Error: ${error.errors[0].message}`);
+      } else if (error instanceof Error) {
         console.error(`Error: ${error.message}`);
       } else {
         console.error('An unknown error occurred.');
