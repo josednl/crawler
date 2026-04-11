@@ -1,6 +1,9 @@
 import axios from 'axios';
 import * as cheerio from 'cheerio';
-import robotsParser from 'robots-parser';
+import robotsParserImport from 'robots-parser';
+
+// Handle CJS/ESM interop for robots-parser
+const robotsParser = (robotsParserImport as any).default || robotsParserImport;
 
 export interface CrawlResult {
   url: string;
