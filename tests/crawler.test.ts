@@ -1,8 +1,9 @@
+import { jest, describe, it, expect } from '@jest/globals';
 import axios from 'axios';
 import { crawl } from '../src/crawler.js';
 
 jest.mock('axios');
-const mockedAxios = axios as jest.Mocked<typeof axios>;
+const mockedAxios = jest.mocked(axios);
 
 describe('crawler', () => {
   it('should extract title and links from a valid page', async () => {

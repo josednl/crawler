@@ -27,7 +27,8 @@ program
       
     } catch (error) {
       if (error instanceof z.ZodError) {
-        console.error(`Validation Error: ${error.issues[0].message}`);
+        const message = error.issues[0]?.message ?? 'Invalid input';
+        console.error(`Validation Error: ${message}`);
       } else if (error instanceof Error) {
         console.error(`Error: ${error.message}`);
       } else {
