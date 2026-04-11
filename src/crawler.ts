@@ -16,16 +16,18 @@ export async function crawl(url: string): Promise<CrawlResult> {
     const title = $('title').text().trim() || 'No Title Found';
     const links: string[] = [];
 
+    // Find all 'a' tags and extract their href attributes
     $('a').each((_, element) => {
       const href = $(element).attr('href');
       if (href) {
         try {
+          // Resolve relative URLs to absolute ones based on the target page URL
           const absoluteUrl = new URL(href, url).toString();
           if (!links.includes(absoluteUrl)) {
             links.push(absoluteUrl);
           }
         } catch {
-          // Ignore invalid URLs
+          // Ignore invalid URLs or non-standard protocols
         }
       }
     });

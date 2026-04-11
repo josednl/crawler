@@ -11,14 +11,17 @@ program
   .description('A simple TypeScript crawler CLI')
   .version('1.0.0');
 
+// Entry point for the crawler CLI application
 program
   .argument('<url>', 'URL to crawl')
   .action(async (url) => {
     try {
+      // Validate the input URL using the Zod schema
       const validatedUrl = urlSchema.parse(url);
       console.log(`Crawling: ${validatedUrl}...`);
       const result = await crawl(validatedUrl);
       
+      // Output the formatted crawl results to the console
       console.log('\n--- CRAWL RESULT ---');
       console.log(`URL: ${result.url}`);
       console.log(`Title: ${result.title}`);
