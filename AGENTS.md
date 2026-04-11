@@ -28,6 +28,6 @@ If any of these steps fail, do NOT commit. Fix the issues and restart the valida
 - `tsconfig.json`: TypeScript configuration.
 
 ## Common Tasks
-- **Running Tests:** `$env:NODE_OPTIONS='--experimental-vm-modules'; npm test` (Windows PowerShell) or `NODE_OPTIONS='--experimental-vm-modules' npm test` (Linux/macOS).
+- **Running Tests:** `npm test` (Uses `cross-env` to handle ESM support automatically).
 - **Building:** `npx tsc`
 - **Execution:** `node dist/index.js <url>`
