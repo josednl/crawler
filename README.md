@@ -29,28 +29,19 @@ A simple and efficient web crawler built with TypeScript, Node.js, and Cheerio.
 
 ## Usage
 
-You can run the crawler directly using `ts-node`:
+The project needs to be compiled before running:
 
 ```bash
-npx ts-node src/index.ts <url>
+npm run build
+npm start -- <url>
 ```
 
 Example:
 ```bash
-npx ts-node src/index.ts https://example.com
+npm start -- https://example.com
 ```
 
-### Build
-
-To compile the project to JavaScript:
-
-```bash
-npx tsc
-```
-
-The output will be in the `dist` directory.
-
-## Running Tests
+### Running Tests
 
 This project uses Jest for testing. To run the test suite:
 
