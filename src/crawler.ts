@@ -1,5 +1,6 @@
 import axios from 'axios';
 import * as cheerio from 'cheerio';
+import robotsParser from 'robots-parser';
 
 export interface CrawlResult {
   url: string;
@@ -7,11 +8,44 @@ export interface CrawlResult {
   links: string[];
 }
 
-export async function crawl(url: string): Promise<CrawlResult> {
+const USER_AGENT = 'Crawler-TS/1.0.0';
+
+/**
+ * Checks if the crawler is allowed to crawl the given URL based on robots.txt.
+ * Returns true if allowed, false otherwise.
+ */
+async function isAllowed(url: string): Promise<boolean> {
   try {
-    const response = await axios.get(url);
+    const urlObj = new URL(url);
+    const robotsUrl = `${urlObj.origin}/robots.txt`;
+    const response = await axios.get(robotsUrl, { 
+      headers: { 'User-Agent': USER_AGENT },
+      validateStatus: (status) => status < 500 // Accept 404 as "allowed all"
+    });
+
+    if (response.status === 404) return true;
+
+    const robots = robotsParser(robotsUrl, response.data);
+    return robots.isAllowed(url, USER_AGENT) ?? true;
+  } catch {
+    // If robots.txt fetch fails (e.g., connection error), assume allowed as fallback
+    return true;
+  }
+}
+
+export async function crawl(url: string): Promise<CrawlResult> {
+  // Respect robots.txt
+  if (!(await isAllowed(url))) {
+    throw new Error(`Crawling disallowed by robots.txt for: ${url}`);
+  }
+
+  try {
+    const response = await axios.get(url, {
+      headers: { 'User-Agent': USER_AGENT }
+    });
     const html = response.data;
     const $ = cheerio.load(html);
+...
 
     const title = $('title').text().trim() || 'No Title Found';
     const links: string[] = [];
