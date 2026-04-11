@@ -45,7 +45,6 @@ export async function crawl(url: string): Promise<CrawlResult> {
     });
     const html = response.data;
     const $ = cheerio.load(html);
-...
 
     const title = $('title').text().trim() || 'No Title Found';
     const links: string[] = [];
